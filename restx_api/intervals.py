@@ -26,6 +26,11 @@ class Intervals(Resource):
     def post(self):
         """Get supported intervals for the broker"""
         try:
+            if request.json is None:
+                return make_response(
+                    jsonify({"status": "error", "message": "Request body must be JSON"}), 400
+                )
+
             # Validate request data
             intervals_data = intervals_schema.load(request.json)
 
